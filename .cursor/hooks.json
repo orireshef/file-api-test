@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [{ "command": "./.cursor/hooks/context-inject.sh" }],
+    "beforeReadFile": [{ "command": "./.cursor/hooks/file-guard.sh" }],
+    "afterFileEdit": [
+      { "command": "./.cursor/hooks/track-files.sh" },
+      { "command": "./.cursor/hooks/format.sh" },
+      { "command": "./.cursor/hooks/sync-plan.sh" },
+      { "command": "./.cursor/hooks/plan-guard.sh" },
+      { "command": "./.cursor/hooks/log-rotate.sh" }
+    ],
+    "beforeShellExecution": [{ "command": "./.cursor/hooks/git-guard.sh" }],
+    "stop": [{ "command": "./.cursor/hooks/session-end.sh" }]
+  }
+}
